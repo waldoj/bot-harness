@@ -112,6 +112,7 @@ printf '429' > "${HTTP_FIXTURES}/_shared/api_v1_statuses.status"
 (
     export PATH="${LIB}/../../shims:$PATH"
     export HARNESS_FIXTURES="$HTTP_FIXTURES" HARNESS_CAPTURE="$HTTP_CAPTURE" HARNESS_BOT="_none"
+    export HTTP_RETRY_DELAY=0
     . "$LIB/core.sh"
     http_request -X POST "https://mastodon.example/api/v1/statuses" > /tmp/botlib-http-out 2>/dev/null
     printf '%s|%s|%s' "$?" "$BOTLIB_LAST_STATUS" "$BOTLIB_LAST_BODY"
@@ -133,6 +134,53 @@ rm -f "${HTTP_FIXTURES}/_shared/api_v1_statuses.status"
 
 check "prints body and leaves status/body unset on success" '0|{"id":"1"}||' \
     "$(cat /tmp/botlib-http-result)"
+
+echo "http_request retry:"
+# 429/5xx is retried automatically -- the server said it did not accept the
+# request, so resending it is safe. A fresh capture dir per case, since the
+# shim's per-call override keys off the request's sequence number within it.
+# The per-seq override only checks the bot-specific directory, not _shared --
+# see shims/curl -- so these go under _none, matching HARNESS_BOT below.
+RETRY_FIXTURES="$(mktemp -d)"
+mkdir -p "${RETRY_FIXTURES}/_none"
+printf '{"error":"rate limited"}' > "${RETRY_FIXTURES}/_none/api_v1_statuses.001.json"
+printf '429' > "${RETRY_FIXTURES}/_none/api_v1_statuses.001.status"
+printf '{"error":"rate limited"}' > "${RETRY_FIXTURES}/_none/api_v1_statuses.002.json"
+printf '429' > "${RETRY_FIXTURES}/_none/api_v1_statuses.002.status"
+printf '{"id":"1"}' > "${RETRY_FIXTURES}/_none/api_v1_statuses.003.json"
+
+RETRY_CAPTURE="$(mktemp -d)"
+(
+    export PATH="${LIB}/../../shims:$PATH"
+    export HARNESS_FIXTURES="$RETRY_FIXTURES" HARNESS_CAPTURE="$RETRY_CAPTURE" HARNESS_BOT="_none"
+    export HTTP_RETRY_DELAY=0
+    . "$LIB/core.sh"
+    out=$(http_request -X POST "https://mastodon.example/api/v1/statuses")
+    printf '%s|%s' "$?" "$out"
+) > /tmp/botlib-retry-result
+check "succeeds on the third try after two 429s" '0|{"id":"1"}' "$(cat /tmp/botlib-retry-result)"
+rm -rf "$RETRY_FIXTURES" "$RETRY_CAPTURE"
+
+# A status outside the retry set fails on the first attempt -- no point
+# resending a request that will draw the same 401 every time.
+NORETRY_FIXTURES="$(mktemp -d)"
+mkdir -p "${NORETRY_FIXTURES}/_shared"
+printf '{"error":"unauthorized"}' > "${NORETRY_FIXTURES}/_shared/api_v1_statuses.json"
+printf '401' > "${NORETRY_FIXTURES}/_shared/api_v1_statuses.status"
+
+NORETRY_CAPTURE="$(mktemp -d)"
+(
+    export PATH="${LIB}/../../shims:$PATH"
+    export HARNESS_FIXTURES="$NORETRY_FIXTURES" HARNESS_CAPTURE="$NORETRY_CAPTURE" HARNESS_BOT="_none"
+    export HTTP_RETRY_DELAY=0
+    . "$LIB/core.sh"
+    http_request -X POST "https://mastodon.example/api/v1/statuses" > /dev/null 2>&1
+    count=0
+    for f in "$NORETRY_CAPTURE"/*.request; do [ -f "$f" ] && count=$(( count + 1 )); done
+    printf '%s' "$count"
+) > /tmp/botlib-noretry-result
+check "does not retry a 401" "1" "$(cat /tmp/botlib-noretry-result)"
+rm -rf "$NORETRY_FIXTURES" "$NORETRY_CAPTURE" /tmp/botlib-retry-result /tmp/botlib-noretry-result
 
 rm -rf "$HTTP_FIXTURES" "$HTTP_CAPTURE" /tmp/botlib-http-out /tmp/botlib-http-result
 
