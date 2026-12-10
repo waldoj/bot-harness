@@ -1,11 +1,9 @@
 seq: 001
 method: POST
-host: bsky.social
-endpoint: /xrpc/com.atproto.server.createSession
+host: mastodon.social
+endpoint: /api/v2/media
 headers:
-  Content-Type: application/json
-body:
-  {
-    "identifier": "xmasvacation.bsky.social",
-    "password": "test-app-password"
-  }
+  Authorization: <REDACTED>
+forms:
+  file=@2.mp4
+  description=A clip from National Lampoon’s Christmas Vacation

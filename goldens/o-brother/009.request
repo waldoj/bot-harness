@@ -1,0 +1,46 @@
+seq: 009
+method: POST
+host: bsky.social
+endpoint: /xrpc/com.atproto.repo.createRecord
+headers:
+  Authorization: <REDACTED>
+  Content-Type: application/json
+body:
+  {
+    "collection": "app.bsky.feed.post",
+    "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-01-15T12:00:00Z",
+      "embed": {
+        "$type": "app.bsky.embed.video",
+        "alt": "EVERETT: But if that ain't the consensus view...then, hell, let's put it to a vote.\nPETE: Suits me! I'm votin' for yours truly.\nEVERETT: Well, I'm votin' for yours truly, too.\nDELMAR: Okay. I'm with you fellas.",
+        "aspectRatio": {
+          "height": 344,
+          "width": 800
+        },
+        "captions": [
+          {
+            "file": {
+              "$type": "blob",
+              "mimeType": "image/png",
+              "ref": {
+                "$link": "bafkreitestblobrefaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "size": 12345
+            },
+            "lang": "en"
+          }
+        ],
+        "video": {
+          "$type": "blob",
+          "mimeType": "video/mp4",
+          "ref": {
+            "$link": "bafkreitestvideoblobaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "size": 987654
+        }
+      },
+      "text": "EVERETT: But if that ain't the consensus view...then, hell, let's put it to a vote.\nPETE: Suits me! I'm votin' for yours truly.\nEVERETT: Well, I'm votin' for yours truly, too.\nDELMAR: Okay. I'm with you fellas."
+    },
+    "repo": "did:plc:testbotdid000000000000"
+  }

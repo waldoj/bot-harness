@@ -1,0 +1,9 @@
+seq: 004
+method: POST
+host: data.virginia.gov
+endpoint: /api/3/action/datastore_search
+body:
+  resource_id=6442c5a2-4aa0-4e1f-8701-c4d89ace2bfd
+  filters={"Sewershed":"Moores Creek"}
+  sort=Sample Collect Date desc
+  limit=100

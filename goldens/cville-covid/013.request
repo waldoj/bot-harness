@@ -1,0 +1,9 @@
+seq: 013
+method: POST
+host: test.host.bsky.network
+endpoint: /xrpc/com.atproto.repo.uploadBlob
+headers:
+  Authorization: <REDACTED>
+  Content-Type: image/png
+body:
+  @flu.png

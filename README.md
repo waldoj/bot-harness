@@ -22,6 +22,7 @@ Each bot is run in a disposable sandbox with a set of shims early on `PATH`:
 | `date` | the clock | freezes `createdAt` so goldens are byte-stable |
 | `shuf`/`gshuf` | random selection | returns the first line instead |
 | `sort` | `sort -R` only | strips the random flag; ordinary sorts pass through |
+| `gnuplot` | chart rendering | writes a placeholder PNG, so a missing or broken local gnuplot can't turn a chart post into a text-only capture |
 
 The shims are real executables rather than shell functions, because several
 bots preflight their dependencies with `command -v`, which a function would not

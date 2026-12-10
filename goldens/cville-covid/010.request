@@ -1,0 +1,11 @@
+seq: 010
+method: POST
+host: mastodon.social
+endpoint: /api/v1/statuses
+headers:
+  Authorization: <REDACTED>
+forms:
+  status=COVID: highest level (80th percentile), concentration 21,303, Moores Creek wastewater, sampled 2026-10-12
+  Flu: 0.6% of ER visits, Blue Ridge Health District, week ending 2026-10-17
+  media_ids[]=110000000000000001
+  media_ids[]=110000000000000001

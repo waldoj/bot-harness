@@ -1,0 +1,9 @@
+seq: 001
+method: POST
+host: mastodon.social
+endpoint: /api/v2/media
+headers:
+  Authorization: <REDACTED>
+forms:
+  file=@sq3_0183_vi1469.png
+  description=A screenshot from Space Quest III: The Pirates of Pestulon, a 1989 Sierra adventure game.

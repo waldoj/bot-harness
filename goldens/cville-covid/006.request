@@ -1,0 +1,9 @@
+seq: 006
+method: POST
+host: mastodon.social
+endpoint: /api/v2/media
+headers:
+  Authorization: <REDACTED>
+forms:
+  file=@covid.png
+  description=Line chart of weekly SARS-CoV-2 concentration in Moores Creek wastewater from October 13, 2025 to October 12, 2026. The highest reading was 60,919 on January 19, 2026. The latest reading is 21,303.

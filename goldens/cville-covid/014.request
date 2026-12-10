@@ -1,0 +1,52 @@
+seq: 014
+method: POST
+host: bsky.social
+endpoint: /xrpc/com.atproto.repo.createRecord
+headers:
+  Authorization: <REDACTED>
+  Content-Type: application/json
+body:
+  {
+    "collection": "app.bsky.feed.post",
+    "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-10-21T12:00:00Z",
+      "embed": {
+        "$type": "app.bsky.embed.images",
+        "images": [
+          {
+            "alt": "Line chart of weekly SARS-CoV-2 concentration in Moores Creek wastewater from October 13, 2025 to October 12, 2026. The highest reading was 60,919 on January 19, 2026. The latest reading is 21,303.",
+            "aspectRatio": {
+              "height": 675,
+              "width": 1200
+            },
+            "image": {
+              "$type": "blob",
+              "mimeType": "image/png",
+              "ref": {
+                "$link": "bafkreitestblobrefaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "size": 12345
+            }
+          },
+          {
+            "alt": "Line chart of the weekly share of emergency department visits diagnosed as flu in the Blue Ridge Health District, from the week ending October 18, 2025 to the week ending October 17, 2026. The highest was 8.2% in the week ending December 27, 2025. The latest is 0.6%.",
+            "aspectRatio": {
+              "height": 675,
+              "width": 1200
+            },
+            "image": {
+              "$type": "blob",
+              "mimeType": "image/png",
+              "ref": {
+                "$link": "bafkreitestblobrefaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "size": 12345
+            }
+          }
+        ]
+      },
+      "text": "COVID: highest level (80th percentile), concentration 21,303, Moores Creek wastewater, sampled 2026-10-12\nFlu: 0.6% of ER visits, Blue Ridge Health District, week ending 2026-10-17"
+    },
+    "repo": "did:plc:testbotdid000000000000"
+  }

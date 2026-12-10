@@ -1,0 +1,42 @@
+seq: 009
+method: POST
+host: bsky.social
+endpoint: /xrpc/com.atproto.repo.createRecord
+headers:
+  Authorization: <REDACTED>
+  Content-Type: application/json
+body:
+  {
+    "collection": "app.bsky.feed.post",
+    "record": {
+      "$type": "app.bsky.feed.post",
+      "createdAt": "2026-01-15T12:00:00Z",
+      "embed": {
+        "$type": "app.bsky.embed.video",
+        "alt": "A clip from National Lampoon’s Christmas Vacation",
+        "captions": [
+          {
+            "file": {
+              "$type": "blob",
+              "mimeType": "text/vtt",
+              "ref": {
+                "$link": "bafkreitestcaptionblobaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "size": 214
+            },
+            "lang": "en"
+          }
+        ],
+        "video": {
+          "$type": "blob",
+          "mimeType": "video/mp4",
+          "ref": {
+            "$link": "bafkreitestvideoblobaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "size": 987654
+        }
+      },
+      "text": ""
+    },
+    "repo": "did:plc:testbotdid000000000000"
+  }

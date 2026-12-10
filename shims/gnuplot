@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Stand-in for gnuplot. Reads the plot script from stdin, finds its
+# `set output "..."` line, and writes a placeholder 1x1 PNG there.
+#
+# The goldens record an upload by file name, never by content, so the real
+# chart adds nothing to them. What the real gnuplot would add is a dependency
+# on the local install: a missing or broken gnuplot makes a bot fall back to a
+# text-only post, and the capture records that as if it were correct.
+set -u
+
+script=$(cat)
+output=$(printf '%s\n' "$script" \
+    | sed -n 's/^[[:space:]]*set output[[:space:]]*["'"'"']\([^"'"'"']*\)["'"'"'].*/\1/p' \
+    | tail -n 1)
+
+if [ -z "$output" ]; then
+    printf 'HARNESS: gnuplot shim found no "set output" line\n' >&2
+    exit 1
+fi
+
+# A valid 1x1 transparent PNG
+printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' \
+    | base64 -d > "$output" 2>/dev/null \
+    || printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' \
+    | base64 -D > "$output"

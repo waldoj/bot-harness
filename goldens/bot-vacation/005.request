@@ -1,29 +1,9 @@
 seq: 005
-method: POST
+method: GET
 host: bsky.social
-endpoint: /xrpc/com.atproto.repo.createRecord
+endpoint: /xrpc/com.atproto.server.getServiceAuth
 headers:
   Authorization: <REDACTED>
-  Content-Type: application/json
 body:
-  {
-    "collection": "app.bsky.feed.post",
-    "record": {
-      "$type": "app.bsky.feed.post",
-      "createdAt": "2026-01-15T12:00:00Z",
-      "embed": {
-        "$type": "app.bsky.embed.video",
-        "alt": "A clip from National Lampoon’s Christmas Vacation",
-        "video": {
-          "$type": "blob",
-          "mimeType": "video/mp4",
-          "ref": {
-            "$link": "bafkreitestvideoblobaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-          },
-          "size": 987654
-        }
-      },
-      "text": ""
-    },
-    "repo": "did:plc:testbotdid000000000000"
-  }
+  aud=did:web:test.host.bsky.network
+  lxm=com.atproto.repo.uploadBlob

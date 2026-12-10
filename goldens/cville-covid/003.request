@@ -1,0 +1,9 @@
+seq: 003
+method: POST
+host: data.virginia.gov
+endpoint: /api/3/action/datastore_search
+body:
+  resource_id=4f94deaa-a8fb-431c-bd73-e5705418f81a
+  filters={"Health District":"Blue Ridge","Facility Type":"Emergency Department"}
+  sort=Week Ending Date desc
+  limit=1

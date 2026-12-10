@@ -6,4 +6,4 @@
 # carry their own copy -- three places to edit when a bot is added, and three
 # chances for them to disagree.
 
-ALL_BOTS="bot-vacation botgov BOUS covid-wastewater dreambot featuring-super-cat finds-you in-this-economy moonstriker rejected-plates"
+ALL_BOTS="bot-vacation botgov BOUS cville-covid covid-wastewater dreambot featuring-super-cat finds-you in-this-economy moonstriker o-brother rejected-plates sierra-screenshots"

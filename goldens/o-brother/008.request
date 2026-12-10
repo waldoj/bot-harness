@@ -1,0 +1,9 @@
+seq: 008
+method: POST
+host: test.host.bsky.network
+endpoint: /xrpc/com.atproto.repo.uploadBlob
+headers:
+  Authorization: <REDACTED>
+  Content-Type: text/vtt
+body:
+  @Voting.vtt

@@ -1,0 +1,9 @@
+seq: 002
+method: POST
+host: data.virginia.gov
+endpoint: /api/3/action/datastore_search
+body:
+  resource_id=f7661104-f7b7-4b57-b3e7-320309764e5f
+  filters={"Sewershed":"Moores Creek"}
+  sort=Start of Collection Week desc
+  limit=1

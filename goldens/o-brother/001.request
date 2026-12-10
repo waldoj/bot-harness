@@ -1,0 +1,12 @@
+seq: 001
+method: POST
+host: mastodon.social
+endpoint: /api/v2/media
+headers:
+  Authorization: <REDACTED>
+forms:
+  file=@Voting.mp4
+  description=EVERETT: But if that ain't the consensus view...then, hell, let's put it to a vote.
+  PETE: Suits me! I'm votin' for yours truly.
+  EVERETT: Well, I'm votin' for yours truly, too.
+  DELMAR: Okay. I'm with you fellas.

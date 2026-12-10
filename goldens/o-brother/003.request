@@ -1,0 +1,12 @@
+seq: 003
+method: POST
+host: mastodon.social
+endpoint: /api/v1/statuses
+headers:
+  Authorization: <REDACTED>
+forms:
+  status=EVERETT: But if that ain't the consensus view...then, hell, let's put it to a vote.
+  PETE: Suits me! I'm votin' for yours truly.
+  EVERETT: Well, I'm votin' for yours truly, too.
+  DELMAR: Okay. I'm with you fellas.
+  media_ids[]=110000000000000001

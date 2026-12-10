@@ -85,6 +85,10 @@ while [ $# -gt 0 ]; do
         -s|--silent|-S|--show-error|-L|--location|--compressed)
                              shift ;;
         -sf|-sS|-fsS|-sfS)   FAIL_MODE="yes"; shift ;;
+        # Options that take a value. The catch-alls below shift one word,
+        # which would leave the value behind to be mistaken for the URL.
+        -m|--max-time|--connect-timeout|--retry|--retry-delay)
+                             shift 2 ;;
         --*)                 shift ;;
         -*)                  shift ;;
         *)                   [ -z "$URL" ] && URL="$1"; shift ;;

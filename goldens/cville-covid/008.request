@@ -1,0 +1,9 @@
+seq: 008
+method: POST
+host: mastodon.social
+endpoint: /api/v2/media
+headers:
+  Authorization: <REDACTED>
+forms:
+  file=@flu.png
+  description=Line chart of the weekly share of emergency department visits diagnosed as flu in the Blue Ridge Health District, from the week ending October 18, 2025 to the week ending October 17, 2026. The highest was 8.2% in the week ending December 27, 2025. The latest is 0.6%.

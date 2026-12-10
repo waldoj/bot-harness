@@ -1,9 +1,6 @@
 seq: 002
 method: GET
-host: bsky.social
-endpoint: /xrpc/com.atproto.server.getServiceAuth
+host: mastodon.social
+endpoint: /api/v1/media/110000000000000001
 headers:
   Authorization: <REDACTED>
-body:
-  aud=did:web:test.host.bsky.network
-  lxm=com.atproto.repo.uploadBlob

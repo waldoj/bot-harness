@@ -1,6 +1,11 @@
 seq: 004
-method: GET
-host: video.bsky.app
-endpoint: /xrpc/app.bsky.video.getJobStatus
+method: POST
+host: bsky.social
+endpoint: /xrpc/com.atproto.server.createSession
 headers:
-  Authorization: <REDACTED>
+  Content-Type: application/json
+body:
+  {
+    "identifier": "xmasvacation.bsky.social",
+    "password": "test-app-password"
+  }

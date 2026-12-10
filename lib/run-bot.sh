@@ -29,11 +29,13 @@ done
 [ -n "$ENTRY" ] || { echo "No entry script found in $SRC" >&2; exit 1; }
 
 # Sandbox: copy the bot somewhere disposable, excluding the git metadata and
-# any large media that the shims will supply instead.
+# any large media that the shims will supply instead. `/images/` is anchored
+# to the repo root: it is sierra-screenshots' local copy of what lives in S3,
+# hundreds of megabytes the bot never reads.
 SANDBOX=$(mktemp -d "${TMPDIR:-/tmp}/botharness.${BOT}.XXXXXX")
 trap 'rm -rf "$SANDBOX"' EXIT
 rsync -a --exclude '.git' --exclude '*.mp4' --exclude '*.m4v' \
-      --exclude '*.mp3' --exclude '*.wav' --exclude 'clips/' \
+      --exclude '*.mp3' --exclude '*.wav' --exclude 'clips/' --exclude '/images/' \
       "${SRC}/" "${SANDBOX}/" 2>/dev/null || cp -R "${SRC}/." "${SANDBOX}/"
 
 # Seed any per-bot state the fixtures provide (files.txt, history.txt, config)
