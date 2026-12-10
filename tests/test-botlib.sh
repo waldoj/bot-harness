@@ -2,6 +2,12 @@
 set -uo pipefail
 LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../lib/botlib" && pwd)"
 PASS=0; FAIL=0
+
+# core.sh picks its log directory once, when it is first sourced -- here,
+# outside any harness sandbox -- and its load guard keeps that choice for every
+# later subshell. Without this, the suite's failure lines would land in the
+# real ~/.local/state/botlib.
+export BOT_LOG_DIR="$(mktemp -d)"
 check() {
     if [ "$2" = "$3" ]; then printf '  ok   %s\n' "$1"; PASS=$((PASS+1))
     else printf '  FAIL %s\n       expected: %s\n       actual:   %s\n' "$1" "$2" "$3"; FAIL=$((FAIL+1)); fi
@@ -120,6 +126,13 @@ printf '429' > "${HTTP_FIXTURES}/_shared/api_v1_statuses.status"
 
 check "reports status and body on a 4xx" "1|429|{\"error\":\"rate limited\"}" \
     "$(cat /tmp/botlib-http-result)"
+
+# The variables are lost when a caller runs http_request inside $(...), which
+# is how nearly every bot calls it, so the log line is the record that counts.
+# 429 is retryable, so this also covers the retries-exhausted path.
+check "logs the failure to disk" "1" \
+    "$(cat "${BOT_LOG_DIR}"/*.log 2>/dev/null \
+        | grep -c 'request failed: HTTP 429 after 3 attempts https://mastodon.example/api/v1/statuses {"error":"rate limited"}')"
 
 printf '{"id":"1"}' > "${HTTP_FIXTURES}/_shared/api_v1_statuses.json"
 rm -f "${HTTP_FIXTURES}/_shared/api_v1_statuses.status"

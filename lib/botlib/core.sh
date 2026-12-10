@@ -123,16 +123,48 @@ HTTP_RETRY_DELAY="${HTTP_RETRY_DELAY:-2}"
 # guess would risk posting it twice. A 429/5xx is unambiguous -- the server is
 # saying it did not accept the request -- so only those are safe to retry
 # automatically.
+#
+# Every failure is also written to the log file from here, because
+# BOTLIB_LAST_STATUS and BOTLIB_LAST_BODY don't survive the call pattern most
+# bots use. `JOB_ID=$(bsky_upload_video ...)` runs the function in a subshell,
+# so the variables it sets vanish when the subshell exits, and the caller's
+# "failed: HTTP ${BOTLIB_LAST_STATUS}" message comes out blank. The log line
+# written here is the reliable record of what the server actually said.
+
+# Log one failed request to disk only, not Slack: the caller's own log_error
+# already sends the Slack alert, and this line carries the detail behind it.
+# The body is truncated so that an HTML error page can't flood the log.
+_http_log_failure() {
+    local url="$1"
+    local what="$2"
+    local body="$3"
+
+    body=$(printf '%s' "$body" | tr '\n' ' ' | cut -c 1-500)
+    log_to_file "ERROR" "$(redact "request failed: ${what} ${url} ${body}")"
+}
+
 http_request() {
     BOTLIB_LAST_STATUS=""
     BOTLIB_LAST_BODY=""
 
+    # The URL, for the failure log. Callers pass it as a bare argument
+    # anywhere among the curl options, so take the first one that looks like
+    # one.
+    local url="" arg
+    for arg in "$@"; do
+        case "$arg" in
+            http://*|https://*) url="${arg%%\?*}"; break ;;
+        esac
+    done
+
     local attempt=1
     while :; do
-        local response http_status
-        if ! response=$(curl -s -w '\n%{http_code}' "$@"); then
+        local response http_status curl_rc=0
+        response=$(curl -s -w '\n%{http_code}' "$@") || curl_rc=$?
+        if [ "$curl_rc" -ne 0 ]; then
             BOTLIB_LAST_STATUS="0"
             BOTLIB_LAST_BODY=""
+            _http_log_failure "$url" "curl exit ${curl_rc}" ""
             return 1
         fi
 
@@ -149,10 +181,16 @@ http_request() {
 
         case "$HTTP_RETRY_STATUSES" in
             *" $http_status "*) : ;;
-            *) return 1 ;;
+            *)
+                _http_log_failure "$url" "HTTP ${http_status}" "$response"
+                return 1
+                ;;
         esac
 
-        [ "$attempt" -ge "$HTTP_RETRY_ATTEMPTS" ] && return 1
+        if [ "$attempt" -ge "$HTTP_RETRY_ATTEMPTS" ]; then
+            _http_log_failure "$url" "HTTP ${http_status} after ${attempt} attempts" "$response"
+            return 1
+        fi
 
         attempt=$(( attempt + 1 ))
         sleep "$HTTP_RETRY_DELAY"
