@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Waldo's Bots</title>
+    <meta name="description" content="Social media bots by Waldo Jaquith, posting to Mastodon and Bluesky.">
+    <style>
+        body {
+            background-color: #fff;
+            color: #000;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.25em;
+            line-height: 1.5;
+            margin: 0.5em;
+        }
+
+        header, main, footer {
+            max-width: 35em;
+            margin: 0 auto;
+        }
+
+        a {
+            color: #00f;
+            text-decoration: underline;
+        }
+        a:visited {
+            color: #551a8b;
+        }
+        a:focus-visible {
+            outline: 2px dotted #000;
+            outline-offset: 2px;
+        }
+
+        hr {
+            margin: 1.5em 0;
+        }
+
+        /* Each bot is a silver, beveled panel, like an early Netscape table */
+        article {
+            background-color: #c0c0c0;
+            border: 3px ridge #c0c0c0;
+            margin: 0 0 1.25em 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 0.85em;
+        }
+            article h2 {
+                margin: 0;
+                padding: 0.3em 0.6em;
+                border-bottom: 2px groove #c0c0c0;
+                font-size: 1.1em;
+            }
+            article p {
+                margin: 0;
+                padding: 0.5em 0.75em 0.25em 0.75em;
+            }
+            article ul {
+                list-style: none;
+                margin: 0;
+                padding: 0.25em 0.75em 0.6em 0.75em;
+            }
+            article a {
+                color: #000080;
+                overflow-wrap: anywhere;   /* long handles on narrow phones */
+            }
+            article a:visited {
+                color: #551a8b;
+            }
+            article a:hover {
+                color: #00f;
+            }
+            article .pending {
+                font-style: italic;
+            }
+
+            article .latest {
+                background-color: #fff;
+                border: 2px inset #c0c0c0;
+                margin: 0.4em 0 0.6em 0;
+                padding: 0.4em 0.6em;
+                font-size: 0.95em;
+            }
+            article .latest p {
+                padding: 0;
+                white-space: pre-line;
+                overflow-wrap: anywhere;
+            }
+            article .latest .media {
+                display: block;
+                max-width: min(100%, 400px);
+                max-height: 400px;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+                margin-top: 0.4em;
+            }
+            article .latest small {
+                display: block;
+                margin-top: 0.3em;
+            }
+
+        footer {
+            font-size: 0.85em;
+        }
+        footer img {
+            display: block;
+            margin-top: 0.75em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Waldo's Bots</h1>
+    <p>Automated accounts that post to Mastodon and Bluesky: movie clips, public
+    data, and fun internet experiments.</p>
+</header>
+
+<hr>
+
+<main>
+
+    <article aria-labelledby="bous">
+        <h2 id="bous">Bot of Unusual Size</h2>
+        <p>A random clip from <cite>The Princess Bride</cite>, once a day.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="botofunusualsize">Mastodon: <a href="https://mastodon.social/@botofunusualsize">@botofunusualsize@mastodon.social</a></li>
+            <li data-latest="bluesky" data-user="unusualsize.bots.waldo.net">Bluesky: <a href="https://bsky.app/profile/unusualsize.bots.waldo.net">@unusualsize.bots.waldo.net</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="botgov">
+        <h2 id="botgov">Botgov</h2>
+        <p>Every newly registered .gov domain, announced daily. Not affiliated with
+        .gov or CISA.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="botgov">Mastodon: <a href="https://mastodon.social/@botgov">@botgov@mastodon.social</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="cville-covid">
+        <h2 id="cville-covid">Charlottesville Covid Wastewater</h2>
+        <p>The weekly Covid level in Charlottesville's wastewater, from Virginia
+        Department of Health samples taken at Moores Creek.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="cville_covid">Mastodon: <a href="https://mastodon.social/@cville_covid">@cville_covid@mastodon.social</a></li>
+            <li data-latest="bluesky" data-user="cville-covid.bots.waldo.net">Bluesky: <a href="https://bsky.app/profile/cville-covid.bots.waldo.net">@cville-covid.bots.waldo.net</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="xmasvacation">
+        <h2 id="xmasvacation">Christmas Vacation</h2>
+        <p>All of <cite>National Lampoon's Christmas Vacation</cite>, one clip at a
+        time, between Thanksgiving and Christmas.</p>
+        <ul>
+            <li data-latest="bluesky" data-user="xmasvacation.bsky.social">Bluesky: <a href="https://bsky.app/profile/xmasvacation.bsky.social">@xmasvacation.bsky.social</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="covid-wastewater">
+        <h2 id="covid-wastewater">Covid Wastewater Levels</h2>
+        <p>State-by-state Covid levels in U.S. wastewater, from CDC data, every
+        Saturday.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="covid_wastewater">Mastodon: <a href="https://mastodon.social/@covid_wastewater">@covid_wastewater@mastodon.social</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="super-cat">
+        <h2 id="super-cat">Feat. Super Cat</h2>
+        <p>Well-known songs, introduced the way the dancehall DJ Super Cat
+        introduced Sugar Ray's "Fly."</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="feat_super_cat">Mastodon: <a href="https://mastodon.social/@feat_super_cat">@feat_super_cat@mastodon.social</a></li>
+            <li data-latest="bluesky" data-user="super-cat.bots.waldo.net">Bluesky: <a href="https://bsky.app/profile/super-cat.bots.waldo.net">@super-cat.bots.waldo.net</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="finds-you">
+        <h2 id="finds-you">I Hope This Email Finds You</h2>
+        <p>Ways to finish the sentence "I hope this email finds you," found in
+        Google Books.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="thisemailfindsyou">Mastodon: <a href="https://mastodon.social/@thisemailfindsyou">@thisemailfindsyou@mastodon.social</a></li>
+            <li data-latest="bluesky" data-user="thisemail.bots.waldo.net">Bluesky: <a href="https://bsky.app/profile/thisemail.bots.waldo.net">@thisemail.bots.waldo.net</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="economy">
+        <h2 id="economy">In This Economy?</h2>
+        <p>Wikipedia article titles containing the word "and," asked as the
+        important questions they are.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="thiseconomy">Mastodon: <a href="https://mastodon.social/@thiseconomy">@thiseconomy@mastodon.social</a></li>
+            <li data-latest="bluesky" data-user="thiseconomy.bots.waldo.net">Bluesky: <a href="https://bsky.app/profile/thiseconomy.bots.waldo.net">@thiseconomy.bots.waldo.net</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="dreams">
+        <h2 id="dreams">Last Night I Dreamed</h2>
+        <p>Boosts people's accounts of the dreams they had last night.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="i_dreamed" data-boosts>Mastodon: <a href="https://mastodon.social/@i_dreamed">@i_dreamed@mastodon.social</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="moonstruck">
+        <h2 id="moonstruck">Moonstruck Clips</h2>
+        <p>Random clips from <cite>Moonstruck</cite> (1987), three times a day.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="moonstruck_clips">Mastodon: <a href="https://mastodon.social/@moonstruck_clips">@moonstruck_clips@mastodon.social</a></li>
+        </ul>
+    </article>
+
+    <article aria-labelledby="plates">
+        <h2 id="plates">Rejected Virginia License Plates</h2>
+        <p>Personalized license plates that the Virginia DMV rejected as
+        inappropriate.</p>
+        <ul>
+            <li data-latest="mastodon" data-host="mastodon.social" data-user="rejectedplates">Mastodon: <a href="https://mastodon.social/@rejectedplates">@rejectedplates@mastodon.social</a></li>
+            <li data-latest="bluesky" data-user="rejectedplates.bots.waldo.net">Bluesky: <a href="https://bsky.app/profile/rejectedplates.bots.waldo.net">@rejectedplates.bots.waldo.net</a></li>
+        </ul>
+    </article>
+
+</main>
+
+<footer>
+    <hr>
+    <p>Made by <a href="https://waldo.net/">Waldo Jaquith</a>.</p>
+   <img src="netscape.gif" alt="Netscape Now!" width="88" height="31">
+</footer>
+
+<script>
+/* Show each bot's most recent post (one per bot), fetched live from the public APIs of
+   Mastodon and Bluesky (both allow cross-origin reads). If anything fails the
+   page is left exactly as it is: the profile links still work. */
+(function () {
+    "use strict";
+
+    // Mastodon returns HTML written by strangers (one bot boosts them), so
+    // never insert it as markup: flatten to plain text.
+    function htmlToText(html) {
+        var doc = new DOMParser().parseFromString(
+            html.replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>\s*<p>/gi, "\n\n"),
+            "text/html");
+        return doc.body.textContent.trim();
+    }
+
+    function safeURL(u) { return typeof u === "string" && /^https:\/\//.test(u) ? u : ""; }
+
+    // media: [{kind: "image"|"video"|"gif"|"link", src, poster, alt, href}]
+    function mediaElement(m, postURL) {
+        var el;
+        if (m.kind === "video" || m.kind === "gif") {
+            el = document.createElement("video");
+            el.src = safeURL(m.src);
+            el.poster = safeURL(m.poster);
+            el.preload = "metadata";
+            el.playsInline = true;
+            if (m.kind === "gif") { el.autoplay = true; el.loop = true; el.muted = true; }
+            else { el.controls = true; }
+            if (m.alt) { el.setAttribute("aria-label", m.alt); }
+            el.className = "media";
+            return el;
+        }
+        el = document.createElement("img");
+        el.src = safeURL(m.src);
+        el.alt = m.alt || "";
+        el.loading = "lazy";
+        el.className = "media";
+        if (m.kind === "link") {   // e.g. a Bluesky video: poster only, play it on Bluesky
+            var a = document.createElement("a");
+            a.href = postURL;
+            a.title = "Watch on Bluesky";
+            a.appendChild(el);
+            return a;
+        }
+        return el;
+    }
+
+    function show(li, text, url, when, byline, media) {
+        var box = document.createElement("blockquote");
+        box.className = "latest";
+        var p = document.createElement("p");
+        p.textContent = text;
+        if (!text && !(media && media.length)) { p.textContent = "(a post with no text)"; }
+        var small = document.createElement("small");
+        if (byline) { small.appendChild(document.createTextNode(byline + " \u00b7 ")); }
+        var a = document.createElement("a");
+        a.href = url;
+        var t = document.createElement("time");
+        t.dateTime = when;
+        t.textContent = new Date(when).toLocaleDateString(undefined,
+            { year: "numeric", month: "short", day: "numeric" });
+        a.appendChild(t);
+        small.appendChild(a);
+        if (text) { box.appendChild(p); }
+        (media || []).forEach(function (m) {
+            if (safeURL(m.src)) { box.appendChild(mediaElement(m, url)); }
+        });
+        box.appendChild(small);
+        li.appendChild(box);
+    }
+
+    function getJSON(url) {
+        return fetch(url).then(function (r) {
+            if (!r.ok) { throw new Error(r.status); }
+            return r.json();
+        });
+    }
+
+    function mastodon(li) {
+        var base = "https://" + li.dataset.host + "/api/v1/";
+        var boosts = li.hasAttribute("data-boosts");
+        return getJSON(base + "accounts/lookup?acct=" + encodeURIComponent(li.dataset.user))
+            .then(function (acct) {
+                return getJSON(base + "accounts/" + acct.id + "/statuses?limit=5&exclude_replies=true" +
+                    (boosts ? "" : "&exclude_reblogs=true"));
+            })
+            .then(function (list) {
+                var st = list[0];
+                if (!st) { return false; }
+                var src = st.reblog || st;
+                show(li, src.spoiler_text || htmlToText(src.content), src.url || st.url,
+                    st.created_at, st.reblog ? "Boosted @" + src.account.acct : "",
+                    (src.media_attachments || []).map(function (m) {
+                        return {
+                            kind: m.type === "video" ? "video" : m.type === "gifv" ? "gif" : "image",
+                            src: m.type === "image" ? m.url : m.url, poster: m.preview_url,
+                            alt: m.description
+                        };
+                    }));
+                return true;
+            })
+            .catch(function () { return false; });
+    }
+
+    function blueskyMedia(embed) {
+        if (!embed) { return []; }
+        if (embed.media) { embed = embed.media; }   // record-with-media
+        if (embed.$type === "app.bsky.embed.images#view") {
+            return embed.images.map(function (i) {
+                return { kind: "image", src: i.fullsize, alt: i.alt };
+            });
+        }
+        if (embed.$type === "app.bsky.embed.video#view") {
+            return [{ kind: "link", src: embed.thumbnail, alt: embed.alt }];
+        }
+        if (embed.$type === "app.bsky.embed.external#view" && embed.external.thumb) {
+            return [{ kind: "image", src: embed.external.thumb, alt: embed.external.title }];
+        }
+        return [];
+    }
+
+    function bluesky(li) {
+        return getJSON("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?limit=20" +
+                "&filter=posts_no_replies&actor=" + encodeURIComponent(li.dataset.user))
+            .then(function (data) {
+                var item = data.feed.filter(function (i) { return !i.reason; })[0];  // skip reposts
+                if (!item) { return false; }
+                var rkey = item.post.uri.split("/").pop();
+                show(li, item.post.record.text,
+                    "https://bsky.app/profile/" + item.post.author.handle + "/post/" + rkey,
+                    item.post.record.createdAt, "", blueskyMedia(item.post.embed));
+                return true;
+            })
+            .catch(function () { return false; });
+    }
+
+    // The bots post the same thing to both services, so show one post per bot:
+    // Bluesky's if it can be fetched, otherwise Mastodon's.
+    Array.prototype.forEach.call(document.querySelectorAll("article"), function (article) {
+        var sources = Array.prototype.slice.call(article.querySelectorAll("[data-latest]"))
+            .sort(function (a, b) { return a.dataset.latest === "bluesky" ? -1 : b.dataset.latest === "bluesky" ? 1 : 0; });
+        sources.reduce(function (prev, li) {
+            return prev.then(function (done) {
+                if (done) { return true; }
+                return li.dataset.latest === "mastodon" ? mastodon(li) : bluesky(li);
+            });
+        }, Promise.resolve(false));
+    });
+})();
+</script>
+
+</body>
+</html>
