@@ -164,6 +164,13 @@ bsky_upload_blob() {
 # auth problems in the body, and the caller needs to see it, not just know
 # that something went wrong. A successful upload reports the job at the top
 # level, an already-running one under jobStatus, so both shapes are accepted.
+#
+# A video this account has uploaded before comes back as HTTP 409
+# `already_exists`, carrying the existing job's id -- and so, once polled, the
+# same blob. That is a success for our purposes: any bot that cycles through a
+# fixed catalog re-uploads identical files, and treating the 409 as a failure
+# stopped every repeat from reaching Bluesky. A 409 without a job id still
+# fails, below.
 bsky_upload_video() {
     local did="$1"
     local jwt="$2"
@@ -171,7 +178,7 @@ bsky_upload_video() {
     local file="$4"
 
     local response
-    response=$(http_request -X POST \
+    response=$(HTTP_ACCEPT_STATUSES="409" http_request -X POST \
         "${BLUESKY_VIDEO_SERVER}/xrpc/app.bsky.video.uploadVideo?did=${did}&name=$(jq -rn --arg n "$name" '$n|@uri')" \
         -H "Authorization: Bearer ${jwt}" \
         -H "Content-Type: video/mp4" \
@@ -183,6 +190,9 @@ bsky_upload_video() {
     if [ -z "$job_id" ]; then
         BOTLIB_LAST_STATUS="200"
         BOTLIB_LAST_BODY="$response"
+        # Logged here as well, since callers run this in $(...) and lose the
+        # two variables above
+        log_to_file "ERROR" "$(redact "uploadVideo returned no jobId: $(printf '%s' "$response" | cut -c 1-500)")"
         return 1
     fi
 

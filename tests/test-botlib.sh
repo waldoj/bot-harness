@@ -148,6 +148,45 @@ rm -f "${HTTP_FIXTURES}/_shared/api_v1_statuses.status"
 check "prints body and leaves status/body unset on success" '0|{"id":"1"}||' \
     "$(cat /tmp/botlib-http-result)"
 
+echo "uploadVideo 409 already_exists:"
+# Bluesky answers a re-upload of an identical file with 409 and the existing
+# job's id. That must be treated as the job, not a failure: it is what every
+# catalog-cycling bot gets once it starts repeating clips.
+VID_FIXTURES="$(mktemp -d)"
+VID_CAPTURE="$(mktemp -d)"
+VID_FILE="$(mktemp)"
+mkdir -p "${VID_FIXTURES}/_shared"
+printf '{"did":"did:plc:x","error":"already_exists","jobId":"job409","message":"Video already processed","state":"JOB_STATE_COMPLETED"}' \
+    > "${VID_FIXTURES}/_shared/xrpc_app_bsky_video_uploadVideo.json"
+printf '409' > "${VID_FIXTURES}/_shared/xrpc_app_bsky_video_uploadVideo.status"
+
+run_upload() {
+    (
+        export PATH="${LIB}/../../shims:$PATH"
+        export HARNESS_FIXTURES="$VID_FIXTURES" HARNESS_CAPTURE="$VID_CAPTURE" HARNESS_BOT="_none"
+        . "$LIB/core.sh"
+        . "$LIB/bluesky.sh"
+        out=$(bsky_upload_video "did:plc:x" "jwt" "clip.mp4" "$VID_FILE")
+        printf '%s|%s|%s' "$?" "$out" "${HTTP_ACCEPT_STATUSES-unset}"
+    ) 2>/dev/null
+}
+
+check "409 with a jobId yields that job" "0|job409|unset" "$(run_upload)"
+
+printf '{"error":"already_exists"}' > "${VID_FIXTURES}/_shared/xrpc_app_bsky_video_uploadVideo.json"
+check "409 without a jobId still fails" "1||unset" "$(run_upload)"
+
+# The acceptance applies to that one call: an ordinary request still treats
+# 409 as the failure it is
+(
+    export PATH="${LIB}/../../shims:$PATH"
+    export HARNESS_FIXTURES="$VID_FIXTURES" HARNESS_CAPTURE="$VID_CAPTURE" HARNESS_BOT="_none"
+    . "$LIB/core.sh"
+    http_request -X POST "https://video.bsky.app/xrpc/app.bsky.video.uploadVideo" > /dev/null
+    printf '%s|%s' "$?" "$BOTLIB_LAST_STATUS"
+) > /tmp/botlib-409-plain 2>/dev/null
+check "409 is still a failure for other callers" "1|409" "$(cat /tmp/botlib-409-plain)"
+
 echo "http_request retry:"
 # 429/5xx is retried automatically -- the server said it did not accept the
 # request, so resending it is safe. A fresh capture dir per case, since the

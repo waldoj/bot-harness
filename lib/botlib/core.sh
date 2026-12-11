@@ -111,7 +111,8 @@ HTTP_RETRY_DELAY="${HTTP_RETRY_DELAY:-2}"
 # hand; this pulls that pattern out so every transport function gets it rather
 # than whoever remembered to.
 #
-# Prints the body to stdout and returns 0 for any 2xx. Any other status, or a
+# Prints the body to stdout and returns 0 for any 2xx, or for any status listed
+# in HTTP_ACCEPT_STATUSES. Any other status, or a
 # curl-level failure (network error, timeout), returns 1 with nothing on
 # stdout and both variables set for the caller to inspect.
 #
@@ -175,6 +176,17 @@ http_request() {
             printf '%s' "$response"
             return 0
         fi
+
+        # A caller may name extra statuses whose body it can use, as with
+        # uploadVideo's 409 for a video already processed. Set it on the call
+        # alone -- `HTTP_ACCEPT_STATUSES="409" http_request ...` -- so that it
+        # never leaks into other requests.
+        case " ${HTTP_ACCEPT_STATUSES:-} " in
+            *" $http_status "*)
+                printf '%s' "$response"
+                return 0
+                ;;
+        esac
 
         BOTLIB_LAST_STATUS="$http_status"
         BOTLIB_LAST_BODY="$response"
